@@ -52,7 +52,8 @@
 
   // Idioma
   const EN = {
-    'nav.waiify': 'Waiify AI', 'nav.exp': 'Experience', 'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.edu': 'Education', 'nav.contact': 'Contact',
+    'nav.waiify': 'Waiify AI', 'nav.lab': 'Code', 'skip': 'Skip to content',
+    'lab.t1': 'My stack,', 'lab.t2': 'in code', 'lab.sub': 'Pick a technology and see a real snippet of how I work. You can type commands below: try help.', 'nav.exp': 'Experience', 'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.edu': 'Education', 'nav.contact': 'Contact',
     'cta.cv_short': 'Resume', 'cta.cv': 'Download resume', 'cta.waiify': 'Discover Waiify AI',
     'hero.eyebrow': 'Open to new opportunities', 'hero.role': 'Full-Stack Developer · Co-founder of',
     'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface, and today I lead the development of AI agents serving companies across LATAM.',

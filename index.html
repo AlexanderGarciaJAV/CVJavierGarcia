@@ -19,6 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
 </head>
 <body>
+  <a class="skip" href="#waiify" data-i18n="skip">Saltar al contenido</a>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow glow-a" aria-hidden="true"></div>
   <div class="bg-glow glow-b" aria-hidden="true"></div>
@@ -33,6 +34,7 @@
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
         <a href="#waiify" data-i18n="nav.waiify">Waiify AI</a>
+        <a href="#lab" data-i18n="nav.lab">Código</a>
         <a href="#experiencia" data-i18n="nav.exp">Experiencia</a>
         <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
         <a href="#habilidades" data-i18n="nav.skills">Habilidades</a>
@@ -139,6 +141,41 @@
             <div class="robot-glow"></div>
             <img src="assets/waii-robot.webp" alt="Waii, el asistente de Waiify AI" width="640" height="640" loading="lazy" />
             <div class="bubble" data-i18n="w.bubble">¡Hola! Soy Waii, tu asistente de IA.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABORATORIO: TERMINAL INTERACTIVA -->
+    <section class="section" id="lab">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="sec-icon"><iconify-icon icon="lucide:square-terminal"></iconify-icon></span>
+          <div>
+            <h2><span data-i18n="lab.t1">Mi stack,</span> <span class="grad" data-i18n="lab.t2">en código</span></h2>
+            <p class="sec-sub" data-i18n="lab.sub">Elige una tecnología y mira un fragmento real de cómo trabajo. Abajo puedes escribir comandos: prueba con help.</p>
+          </div>
+        </header>
+
+        <div class="lab reveal">
+          <div class="lab-tabs" role="tablist" aria-label="Tecnologías"></div>
+
+          <div class="ide">
+            <div class="ide-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="ide-file"><iconify-icon id="ide-icon" icon="logos:react"></iconify-icon><span id="ide-name">CallsPanel.tsx</span></span>
+              <span class="ide-tag" id="ide-tag">Waiify AI</span>
+            </div>
+            <div class="ide-body">
+              <ol class="code" id="code" aria-live="polite"></ol>
+            </div>
+            <div class="term" id="term">
+              <div class="term-out" id="term-out"></div>
+              <form class="term-line" id="term-form" autocomplete="off">
+                <label for="term-in"><span class="pr-user">javier@portfolio</span><span class="pr-path">:~$</span></label>
+                <input id="term-in" type="text" spellcheck="false" aria-label="Escribe un comando" placeholder="help" />
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -416,5 +453,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="terminal.js"></script>
 </body>
 </html>

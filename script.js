@@ -57,7 +57,7 @@
     'cta.cv_short': 'Resume', 'cta.cv': 'Download resume', 'cta.waiify': 'Discover Waiify AI',
     'hero.eyebrow': 'Open to new opportunities', 'hero.role': 'Full-Stack Developer · Co-founder of',
     'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface, and today I lead the development of AI agents serving companies across LATAM.',
-    'chip.grad': '10th semester', 'live.status': 'Voice agent on a call', 'fab.cv': 'Download resume', 'fab.top': 'Back to top', 'fab.wa': "Let's talk? Message me",
+    'chip.grad': '10th semester', 'live.status': 'AI startup · LATAM', 'fab.cv': 'Download resume', 'fab.top': 'Back to top', 'fab.wa': "Let's talk? Message me",
     'stat.years': 'years building software', 'stat.startup': 'AI startup co-founded', 'stat.tech': 'technologies and tools', 'stat.sem': 'Engineering semester',
     'w.kicker': 'My startup · Co-founder', 'w.title1': 'Waiify AI:', 'w.title2': 'AI-powered digital employees',
     'w.lead': 'SaaS platform for Latin American companies: voice and WhatsApp agents that learn the business and serve customers on any channel, 24/7.',

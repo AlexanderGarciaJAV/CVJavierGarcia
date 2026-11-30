@@ -361,3 +361,12 @@ button{cursor:pointer}
 .fab-wa span{background:#fff;color:#075E54;border-color:transparent;font-weight:700}
 .fab-wa.hint span{opacity:1;transform:none}
 .fab-wa iconify-icon{font-size:1.55rem}
+/* tarjeta Waiify en móvil: dentro del retrato, igual que en escritorio */
+@media (max-width:900px){
+  .live-card{bottom:14px;width:max-content;max-width:calc(100% - 24px);gap:10px;padding:8px 12px 8px 8px;border-radius:16px;background:rgba(10,10,22,.72)}
+  .live-card>img{width:30px;height:30px}
+  .live-card b{font-size:.88rem}
+  .live-card div span{font-size:.74rem}
+  .wave{height:20px;margin-left:2px}
+  .hero-copy{padding-top:36px}
+}

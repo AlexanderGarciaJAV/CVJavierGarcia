@@ -1,325 +1,121 @@
-document.addEventListener('DOMContentLoaded', function() {
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-    // Menú Hamburguesa
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
+  // Menú móvil
+  const burger = $('#burger'), links = $('#nav-links');
+  const closeMenu = () => { burger.classList.remove('open'); links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+  burger.addEventListener('click', () => {
+    const open = !links.classList.contains('open');
+    burger.classList.toggle('open', open); links.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  $$('#nav-links a').forEach(a => a.addEventListener('click', closeMenu));
 
-    const toggleMenu = () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    };
+  // Nav al hacer scroll, barra de progreso y enlace activo
+  const nav = $('#nav'), bar = $('.progress');
+  const sections = $$('main section[id]');
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 10);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    let current = '';
+    sections.forEach(s => { if (y >= s.offsetTop - 120) current = s.id; });
+    $$('#nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-    hamburger.addEventListener('click', toggleMenu);
+  // Animaciones de entrada y contadores
+  const counted = new WeakSet();
+  const count = el => {
+    if (counted.has(el)) return; counted.add(el);
+    const target = +el.dataset.count, t0 = performance.now(), dur = 1400;
+    const step = t => { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visible');
+    $$('[data-count]', e.target).forEach(count);
+    io.unobserve(e.target);
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
 
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            if (navMenu.classList.contains('active')) {
-                toggleMenu();
-            }
-        });
-    });
+  // Idioma
+  const EN = {
+    'nav.waiify': 'Waiify AI', 'nav.exp': 'Experience', 'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.edu': 'Education', 'nav.contact': 'Contact',
+    'cta.cv_short': 'Resume', 'cta.cv': 'Download resume', 'cta.waiify': 'Discover Waiify AI',
+    'hero.eyebrow': 'Open to new opportunities', 'hero.role': 'Full-Stack Developer · Co-founder of',
+    'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface, and today I lead the development of AI agents serving companies across LATAM.',
+    'chip.grad': '10th semester',
+    'stat.years': 'years building software', 'stat.startup': 'AI startup co-founded', 'stat.tech': 'technologies and tools', 'stat.sem': 'Engineering semester',
+    'w.kicker': 'My startup · Co-founder', 'w.title1': 'Waiify AI:', 'w.title2': 'AI-powered digital employees',
+    'w.lead': 'SaaS platform for Latin American companies: voice and WhatsApp agents that learn the business and serve customers on any channel, 24/7.',
+    'w.f1t': 'Voice agents', 'w.f1': 'They call, answer and book appointments with a Latin accent.',
+    'w.f2t': 'WhatsApp & omnichannel', 'w.f2': 'Official Meta Tech Provider.',
+    'w.f3t': 'Collections & sales', 'w.f3': 'Automated campaigns with follow-up.',
+    'w.f4t': 'Real-time dashboard', 'w.f4': 'Metrics, service queues and agents.',
+    'w.cta': 'Visit waiify.com', 'w.bubble': "Hi! I'm Waii, your AI assistant.",
+    'exp.title': 'Experience',
+    'exp.d0': 'Feb 2026 — Present', 'exp.r0': 'Co-founder & Full-Stack Developer',
+    'exp.a0': 'Co-founded a SaaS platform of AI voice and WhatsApp agents for LATAM companies.',
+    'exp.b0': 'Built the dashboard (React, Vite, TypeScript, Zustand, React Query) and the API (Node.js, Express, Prisma).',
+    'exp.c0': 'Data and processing with PostgreSQL + pgvector, Redis and Bull queues; containers with Docker.',
+    'exp.d1': 'Jan 2024 — Feb 2025', 'exp.r1': 'Full-Stack Developer & Support (remote)', 'exp.o1': 'Confidential company · Mexico',
+    'exp.a1': 'Continuous development and optimization of features, improving performance and user experience.',
+    'exp.b1': 'Corrective and evolutionary maintenance, functional testing and incident management in an agile team.',
+    'exp.d2': 'Oct 2023 — Nov 2023', 'exp.r2': 'Technical Support',
+    'exp.a2': 'Installation, configuration and maintenance of hardware and software; incident diagnosis and resolution to ensure operational continuity.',
+    'exp.d3': '2021 — 2023', 'exp.r3': 'Freelance Frontend Developer', 'exp.o3': 'Client projects',
+    'exp.a3': 'Custom, responsive and accessible websites, from design to deployment and testing.',
+    'proj.title': 'Featured projects',
+    'proj.p0': 'AI digital employees: voice and WhatsApp agents for LATAM companies.',
+    'proj.p1': 'Citizen system to report illegal dumping spots. SENA ADSO training project.',
+    'proj.t2': 'Real-time Big Data', 'proj.p2': 'Batch and streaming processing of large volumes with Apache Spark and Kafka.',
+    'proj.t3': 'NoSQL storage', 'proj.p3': 'Data modeling, loading and querying at scale with MongoDB.',
+    'proj.p4': 'C# desktop app to manage patients with stacks, queues and lists, co-payment calculation and reports.', 'proj.ds': 'Data structures',
+    'proj.t5': 'More on GitHub', 'proj.p5': 'ForoHub and Literalura (Java, Spring Boot), Currency Converter, Encryptor and more.',
+    'sk.title': 'Skills & tools', 'sk.lang': 'Languages', 'sk.fw': 'Frameworks', 'sk.data': 'Data & BI', 'sk.sec': 'Cybersecurity & networks', 'sk.ops': 'DevOps & environment', 'sk.ai': 'AI, design & productivity',
+    'soft.1': 'Responsibility', 'soft.2': 'Creativity', 'soft.3': 'Self-learning', 'soft.4': 'Teamwork', 'soft.5': 'Leadership', 'soft.6': 'Communication', 'soft.7': 'Adaptability', 'soft.8': 'Problem solving',
+    'edu.title': 'Education', 'edu.t0': 'Systems Engineering', 'edu.s0': 'Tenth semester · about to graduate',
+    'edu.t1': 'Software Analysis and Development Technologist',
+    'edu.p2': 'Frontend and Backend development', 'edu.p3': 'Networking, IT fundamentals and cybersecurity', 'edu.p4': 'Programming fundamentals and technical English', 'edu.p5': 'Web development, databases and emerging technologies',
+    'edu.langs': 'Spanish native · English intermediate',
+    'c.title': "Let's build something together", 'c.sub': "I'm open to full-stack developer roles, AI projects and collaborations.",
+    'f.made': 'San Alberto, Cesar, Colombia'
+  };
+  const ES = {};
+  $$('[data-i18n]').forEach(el => { ES[el.dataset.i18n] = el.textContent; });
+  const PHRASES = {
+    es: ['cofundador de Waiify AI', 'desarrollador full-stack', 'React · Node.js · Java · Python', 'datos, ciberseguridad e IA', 'casi Ingeniero de Sistemas'],
+    en: ['co-founder of Waiify AI', 'full-stack developer', 'React · Node.js · Java · Python', 'data, cybersecurity & AI', 'almost a Systems Engineer']
+  };
+  let lang = 'es';
+  try { lang = localStorage.getItem('lang') || 'es'; } catch (e) {}
+  const applyLang = l => {
+    lang = l; document.documentElement.lang = l;
+    $$('[data-i18n]').forEach(el => { const v = (l === 'en' ? EN : ES)[el.dataset.i18n]; if (v) el.textContent = v; });
+    $('#lang-toggle').textContent = l === 'en' ? 'ES' : 'EN';
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    pi = 0; ci = 0; deleting = false;
+  };
+  $('#lang-toggle').addEventListener('click', () => applyLang(lang === 'es' ? 'en' : 'es'));
 
-    // Animación de Partículas
-    const canvas = document.getElementById('particle-canvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let particlesArray;
+  // Texto que se escribe solo
+  const typed = $('#typed');
+  let pi = 0, ci = 0, deleting = false;
+  const tick = () => {
+    const list = PHRASES[lang], word = list[pi % list.length];
+    typed.textContent = word.slice(0, ci);
+    let delay = deleting ? 35 : 70;
+    if (!deleting && ci === word.length) { deleting = true; delay = 1600; }
+    else if (deleting && ci === 0) { deleting = false; pi++; delay = 300; }
+    else ci += deleting ? -1 : 1;
+    setTimeout(tick, delay);
+  };
+  if (lang === 'en') applyLang('en');
+  tick();
 
-        const resizeCanvas = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        };
-
-        class Particle {
-            constructor(x, y, directionX, directionY, size, color) {
-                this.x = x; this.y = y; this.directionX = directionX;
-                this.directionY = directionY; this.size = size; this.color = color;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-                ctx.fillStyle = this.color; ctx.fill();
-            }
-            update() {
-                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
-                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
-                this.x += this.directionX; this.y += this.directionY;
-                this.draw();
-            }
-        }
-
-        const init = () => {
-            particlesArray = [];
-            let numberOfParticles = (canvas.height * canvas.width) / 9000;
-            for (let i = 0; i < numberOfParticles; i++) {
-                let size = (Math.random() * 2.5) + 1;
-                let x = (Math.random() * (window.innerWidth - size * 2));
-                let y = (Math.random() * (window.innerHeight - size * 2));
-                let directionX = (Math.random() * .4) - .2;
-                let directionY = (Math.random() * .4) - .2;
-                particlesArray.push(new Particle(x, y, directionX, directionY, size, 'rgba(0, 168, 255, 0.5)'));
-            }
-        };
-
-        const animate = () => {
-            requestAnimationFrame(animate);
-            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-            for (let i = 0; i < particlesArray.length; i++) {
-                particlesArray[i].update();
-            }
-        };
-
-        resizeCanvas();
-        init();
-        animate();
-
-        window.addEventListener('resize', () => {
-            resizeCanvas();
-            init();
-        });
-    }
-
-    // Animación de Scroll
-    const contentSections = document.querySelectorAll('.content-section, .timeline'); 
-    
-    const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                sectionObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    contentSections.forEach(section => sectionObserver.observe(section));
-
-
-    // Cursor Personalizado
-    const cursorDot = document.querySelector('.cursor-dot');
-    const cursorOutline = document.querySelector('.cursor-outline');
-    
-    window.addEventListener('mousemove', (e) => {
-        const posX = e.clientX;
-        const posY = e.clientY;
-        
-        if (cursorDot && cursorOutline) {
-            cursorDot.style.opacity = '1';
-            cursorOutline.style.opacity = '1';
-            
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-            cursorOutline.style.left = `${posX}px`;
-            cursorOutline.style.top = `${posY}px`;
-        }
-    });
-
-    document.querySelectorAll('a, button, .hamburger').forEach(el => {
-        el.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
-        el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
-    });
-
-
-    // Botones Flotantes
-    const backToTopButton = document.getElementById('back-to-top');
-    const downloadCvBtn = document.getElementById('download-cv-btn');
-    const whatsappBtn = document.getElementById('whatsapp-btn');
-    
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) {
-            if (backToTopButton) backToTopButton.classList.add('active');
-            if (downloadCvBtn) downloadCvBtn.classList.add('active');
-            if (whatsappBtn) whatsappBtn.classList.add('active');
-        } else {
-            if (backToTopButton) backToTopButton.classList.remove('active');
-            if (downloadCvBtn) downloadCvBtn.classList.remove('active');
-            if (whatsappBtn) whatsappBtn.classList.remove('active');
-        }
-    });
-
-
-    // Navegación Activa
-    const pageSections = document.querySelectorAll('.page-section');
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    const navObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const activeId = entry.target.id;
-                navLinks.forEach(link => {
-                    link.classList.remove('active-link');
-                    if (link.getAttribute('href') === `#${activeId}`) {
-                        link.classList.add('active-link');
-                    }
-                });
-            }
-        });
-    }, { rootMargin: '-30% 0px -70% 0px' });
-
-    pageSections.forEach(section => navObserver.observe(section));
-
-    // Botón de WhatsApp
-    if (whatsappBtn) {
-        whatsappBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            const phoneNumber = "573155055971";
-            const message = "🤝 Estimado Javier, espero que se encuentre muy bien. He revisado su portafolio profesional y me ha parecido excelente su trayectoria y proyectos. Me encantaría conversar con usted acerca de una posible oportunidad de colaboración. 📅 ¿Podríamos coordinar una reunión?";
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-            window.open(whatsappUrl, '_blank');
-        });
-    }
-
-    // --- Lógica de Traducción Final ---
-    const translations = {
-        'es': {
-            'page-title': 'Javier Alexander Garcia Mariño | Desarrollador Full-Stack',
-            'nav-home': 'Inicio',
-            'nav-about': 'Perfil',
-            'nav-experience': 'Experiencia',
-            'nav-education': 'Educación',
-            'nav-skills': 'Habilidades',
-            'nav-contact': 'Contacto',
-            'hero-title': 'Javier Alexander Garcia Mariño',
-            'hero-subtitle': 'Estudiante de 8º Semestre de Ingeniería de Sistemas y Desarrollador Full-Stack',
-            'download-cv': 'Descargar CV',
-            'about-title': 'Perfil Profesional',
-            'about-text-1': 'Estudiante avanzado de Ingeniería de Sistemas (8º semestre) con un sólido perfil como Desarrollador Full-Stack. Mi formación combina una fuerte base en ingeniería de software con habilidades prácticas en el ciclo de vida completo del desarrollo, incluyendo modelado de datos, ciberseguridad y la creación de soluciones tecnológicas eficientes.',
-            'about-text-2': 'Mi objetivo es aplicar mis conocimientos para construir aplicaciones robustas e innovadoras, aportando una mentalidad de mejora continua y una gran capacidad de adaptación para colaborar eficazmente en equipos dinámicos.',
-            'about-text-3': 'Gracias a mi formación, estoy preparado para asumir roles como Ingeniero de Desarrollo, Arquitecto de Software, Analista Funcional o Líder de Proyectos de TI, entre otras posiciones estratégicas en el sector tecnológico.',
-            'experience-title': 'Experiencia Profesional',
-            'experience-job-1': 'Desarrollador y Soporte Remoto (México)',
-            'experience-date-1': '2024',
-            'experience-desc-1': 'Desarrollo web enfocado en la mejora continua del rendimiento y funcionalidad. Soporte técnico remoto, mantenimiento evolutivo y correctivo.',
-            'experience-job-2': 'Soporte Técnico',
-            'experience-date-2': '2023',
-            'experience-desc-2': 'Instalación y configuración de hardware/software. Monitoreo de sistemas y resolución de incidentes técnicos.',
-            'experience-job-3': 'Desarrollador Frontend Freelancer',
-            'experience-date-3': '2021 - 2022',
-            'experience-desc-3': 'Diseño y desarrollo de sitios web personalizados, interfaces modernas, funcionales y responsivas.',
-            'education-title': 'Educación y Formación',
-            'education-degree-1': 'Ingeniería de Sistemas',
-            'education-date-4': 'Actualmente cursando octavo semestre.',
-            'education-degree-2': 'Cisco Networking Academy',
-            'education-desc-2': 'Formación en redes, fundamentos de TI y ciberseguridad.',
-            'education-degree-3': 'Oracle Next Education (ONE)',
-            'education-desc-3': 'Programa de formación en desarrollo Frontend y Backend.',
-            'education-degree-4': 'MinTIC 2022 - UTP',
-            'education-desc-4': 'Fundamentos de programación y formación en inglés técnico.',
-            'education-degree-5': 'Programación de Software (SENA)',
-            'education-desc-5': 'Formación en desarrollo de aplicaciones con App Inventor, Java y PHP.',
-            'education-degree-6': 'Desarrollo y Programación (Platzi)',
-            'education-desc-6': 'Cursos de Python y desarrollo web con HTML, CSS y JavaScript.',
-            'education-degree-7': 'Técnico laboral en producción de palma de aceite',
-            'education-desc-7': 'IETAB - Institución Educativa Técnica Andrés Bello',
-            'skills-title': 'Herramientas, Tecnologías y Valores',
-            'skills-category-1': 'Lenguajes y Frameworks',
-            'skills-category-2': 'Bases de Datos',
-            'skills-category-3': 'Otras Herramientas',
-            'skills-category-4': 'Valores Personales y Habilidades Blandas',
-            'value-1': 'Responsabilidad',
-            'value-2': 'Creatividad',
-            'value-3': 'Autoaprendizaje',
-            'value-4': 'Trabajo en equipo',
-            'value-5': 'Proactividad',
-            'value-6': 'Comunicación',
-            'value-7': 'Adaptabilidad',
-            'value-8': 'Resolución de problemas',
-            'contact-title': 'Contacto',
-            'contact-subtitle': 'Siempre estoy abierto a nuevas oportunidades y colaboraciones.',
-            'footer-copy': '&copy; 2026 Javier Garcia. Todos los derechos reservados.',
-        },
-        'en': {
-            'page-title': 'Javier Alexander Garcia Mariño | Full-Stack Developer',
-            'nav-home': 'Home',
-            'nav-about': 'Profile',
-            'nav-experience': 'Experience',
-            'nav-education': 'Education',
-            'nav-skills': 'Skills',
-            'nav-contact': 'Contact',
-            'hero-title': 'Javier Alexander Garcia Mariño',
-            'hero-subtitle': '8th Semester Systems Engineering Student and Full-Stack Developer',
-            'download-cv': 'Download CV',
-            'about-title': 'Professional Profile',
-            'about-text-1': 'Advanced Systems Engineering student (8th semester) with a strong profile as a Full-Stack Developer. My education combines a solid foundation in software engineering with practical skills in the complete development lifecycle, including data modeling, cybersecurity, and the creation of efficient technological solutions.',
-            'about-text-2': 'My goal is to apply my knowledge to build robust and innovative applications, contributing a continuous improvement mindset and a great capacity for adaptation to collaborate effectively in dynamic teams.',
-            'about-text-3': 'Thanks to my training, I am prepared to take on roles such as Development Engineer, Software Architect, Functional Analyst, or IT Project Leader, among other strategic positions in the technology sector.',
-            'experience-title': 'Professional Experience',
-            'experience-job-1': 'Developer and Remote Support (Mexico)',
-            'experience-date-1': '2024',
-            'experience-desc-1': 'Web development focused on continuous improvement of performance and functionality. Remote technical support, evolutionary and corrective maintenance.',
-            'experience-job-2': 'Technical Support',
-            'experience-date-2': '2023',
-            'experience-desc-2': 'Installation and configuration of hardware/software. System monitoring and resolution of technical incidents.',
-            'experience-job-3': 'Freelance Frontend Developer',
-            'experience-date-3': '2021 - 2022',
-            'experience-desc-3': 'Design and development of custom websites, modern, functional, and responsive interfaces.',
-            'education-title': 'Education and Training',
-            'education-degree-1': 'Systems Engineering',
-            'education-date-4': 'Currently in the eighth semester.',
-            'education-degree-2': 'Cisco Networking Academy',
-            'education-desc-2': 'Training in networking, IT fundamentals, and cybersecurity.',
-            'education-degree-3': 'Oracle Next Education (ONE)',
-            'education-desc-3': 'Training program in Frontend and Backend development.',
-            'education-degree-4': 'MinTIC 2022 - UTP',
-            'education-desc-4': 'Fundamentals of programming and training in technical English.',
-            'education-degree-5': 'Software Programming (SENA)',
-            'education-desc-5': 'Training in application development with App Inventor, Java, and PHP.',
-            'education-degree-6': 'Development and Programming (Platzi)',
-            'education-desc-6': 'Courses in Python and web development with HTML, CSS, and JavaScript.',
-            'education-degree-7': 'Technical professional in oil palm production',
-            'education-desc-7': 'IETAB - Andrés Bello Technical Educational Institution',
-            'skills-title': 'Tools, Technologies, and Values',
-            'skills-category-1': 'Languages and Frameworks',
-            'skills-category-2': 'Databases',
-            'skills-category-3': 'Other Tools',
-            'skills-category-4': 'Personal Values and Soft Skills',
-            'value-1': 'Responsibility',
-            'value-2': 'Creativity',
-            'value-3': 'Self-learning',
-            'value-4': 'Teamwork',
-            'value-5': 'Proactivity',
-            'value-6': 'Communication',
-            'value-7': 'Adaptability',
-            'value-8': 'Problem-solving',
-            'contact-title': 'Contact',
-            'contact-subtitle': 'I am always open to new opportunities and collaborations.',
-            'footer-copy': '&copy; 2026 Javier Garcia. All Rights Reserved.',
-        }
-    };
-    
-    let currentLang = localStorage.getItem('language') || 'es';
-    const languageToggleBtns = document.querySelectorAll('#language-toggle');
-
-    function updateLanguage() {
-        // Actualiza todos los elementos con la traducción
-        document.querySelectorAll('[data-lang-key]').forEach(element => {
-            const key = element.getAttribute('data-lang-key');
-            const translationText = translations[currentLang][key];
-            if (translationText) {
-                if (element.tagName === 'TITLE') {
-                    document.title = translationText;
-                } else {
-                    element.innerHTML = translationText;
-                }
-            }
-        });
-        
-        // Actualiza el texto del botón de idioma
-        languageToggleBtns.forEach(btn => {
-            btn.textContent = (currentLang === 'es') ? 'EN/ES' : 'ES/EN';
-        });
-    }
-
-    if (languageToggleBtns.length > 0) {
-        languageToggleBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                currentLang = (currentLang === 'es') ? 'en' : 'es';
-                localStorage.setItem('language', currentLang);
-                updateLanguage();
-            });
-        });
-    }
-
-    updateLanguage();
-});
-
+  $('#year').textContent = new Date().getFullYear();
+})();

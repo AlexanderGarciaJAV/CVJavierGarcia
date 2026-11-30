@@ -56,7 +56,7 @@
     'lab.t1': 'My stack,', 'lab.t2': 'in code', 'lab.sub': 'Pick a technology and see a real snippet of how I work. You can type commands below: try help.', 'nav.exp': 'Experience', 'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.edu': 'Education', 'nav.contact': 'Contact',
     'cta.cv_short': 'Resume', 'cta.cv': 'Download resume', 'cta.waiify': 'Let\'s talk',
     'hero.eyebrow': 'Available for hire · full-time', 'hero.role': 'Full-Stack Developer · Co-founder of',
-    'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface. As co-founder of Waiify AI I shipped AI agents to production for LATAM companies, and now I\'m looking to join a team where I can contribute from day one.',
+    'hero.sub': 'Systems Engineering student about to graduate (UNAD). As co-founder of Waiify AI I shipped AI agents to production for LATAM companies, and now I\'m looking to join a team where I can contribute from day one.',
     'chip.grad': '10th semester', 'live.status': 'AI startup · LATAM', 'fab.cv': 'Download resume', 'fab.top': 'Back to top', 'fab.wa': "Let's talk? Message me",
     'stat.years': 'years building software', 'stat.startup': 'AI startup co-founded', 'stat.tech': 'technologies and tools', 'stat.sem': 'Engineering semester',
     'w.kicker': 'Project I built · Co-founder', 'w.title1': 'Waiify AI', 'w.title2': 'AI-powered digital employees', 'w.sec1': 'Current featured', 'w.sec2': 'project', 'w.secsub': 'The AI startup I co-founded: a real product, built end to end and live in production.',
@@ -85,13 +85,13 @@
     'proj.t3': 'NoSQL storage', 'proj.p3': 'Data modeling, loading and querying at scale with MongoDB.',
     'proj.p4': 'C# desktop app to manage patients with stacks, queues and lists, co-payment calculation and reports.', 'proj.ds': 'Data structures',
     'proj.t5': 'More on GitHub', 'proj.p5': 'ForoHub and Literalura (Java, Spring Boot), Currency Converter, Encryptor and more.',
-    'sk.title': 'Skills & tools', 'sk.core': 'Core stack', 'sk.more': "I've also worked with", 'core.react': 'Waiify AI dashboard', 'core.ts': 'Waiify AI front and back end', 'core.node': 'Waiify AI API with Prisma', 'core.pg': 'Semantic search with pgvector', 'core.java': 'ForoHub REST API', 'core.docker': 'Waiify AI environments', 'stat.saas': 'AI SaaS product in production', 'sk.lang': 'Languages', 'sk.fw': 'Frameworks', 'sk.data': 'Data & BI', 'sk.sec': 'Cybersecurity & networks', 'sk.ops': 'DevOps & environment', 'sk.ai': 'AI, design & productivity',
+    'sk.title': 'Skills & tools', 'sk.core': 'Core stack', 'sk.more': "I've also worked with", 'core.react': 'Waiify AI dashboard', 'core.ts': 'Waiify AI front and back end', 'core.node': 'Waiify AI API with Prisma', 'core.pg': 'Semantic search with pgvector', 'core.java': 'ForoHub REST API', 'core.docker': 'Waiify AI environments', 'stat.saas': 'AI SaaS product in production', 'meta.mode': 'Remote, hybrid or on-site', 'meta.move': 'Open to relocation', 'sk.lang': 'Languages', 'sk.fw': 'Frameworks', 'sk.data': 'Data & BI', 'sk.sec': 'Cybersecurity & networks', 'sk.ops': 'DevOps & environment', 'sk.ai': 'AI, design & productivity',
     'soft.1': 'Responsibility', 'soft.2': 'Creativity', 'soft.3': 'Self-learning', 'soft.4': 'Teamwork', 'soft.5': 'Leadership', 'soft.6': 'Communication', 'soft.7': 'Adaptability', 'soft.8': 'Problem solving',
     'edu.title': 'Education', 'edu.t0': 'Systems Engineering', 'edu.s0': 'Tenth semester · about to graduate',
     'edu.t1': 'Software Analysis and Development Technologist', 'edu.s1': 'In progress · final stage',
     'edu.p2': 'Frontend and Backend development', 'edu.p3': 'Networking, IT fundamentals and cybersecurity', 'edu.p4': 'Programming fundamentals and technical English', 'edu.p5': 'Web development, databases and emerging technologies',
     'edu.langs': 'Spanish native · English intermediate',
-    'c.title': 'Looking for a full-stack developer?', 'c.sub': 'I\'m available to join your team in a full-time role: web development, backend, data or AI projects.',
+    'c.title': 'Looking for a full-stack developer?', 'c.sub': "I'm available to join your team in a full-time role: web development, backend, data or AI projects. Remote, hybrid or on-site, and open to relocation.",
     'f.made': 'San Alberto, Cesar, Colombia', 'f.tag': 'I build complete web products and AI agents for LATAM companies.'
   };
   const ES = {};

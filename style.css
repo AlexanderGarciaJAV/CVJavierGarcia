@@ -79,7 +79,7 @@ iconify-icon{display:inline-block;width:1em;height:1em;vertical-align:-.15em}
 .eyebrow{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.85rem;margin-bottom:clamp(14px,2.6vh,26px)}
 .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
-h1{font-family:var(--display);font-size:clamp(3rem,min(6.4vw,10.5vh),7rem);line-height:.92;font-weight:800;letter-spacing:-.045em}
+h1{font-family:var(--display);font-size:clamp(3rem,min(6vw,9.2vh),6.6rem);line-height:.92;font-weight:800;letter-spacing:-.045em}
 .h1-a{display:block}
 .h1-b{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em;font-size:1.12em;line-height:.95;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .hero-role{margin-top:clamp(14px,2.4vh,24px);font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -389,3 +389,8 @@ button{cursor:pointer}
 .skills .skill-card{background:transparent}
 @media (max-width:1080px){.core{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:600px){.core{grid-template-columns:repeat(2,1fr);gap:10px}.core-item{padding:16px 10px}.core-item iconify-icon{font-size:2rem}}
+
+.hero-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--text);font-size:.9rem;font-weight:500}
+.hero-meta li{display:inline-flex;align-items:center;gap:7px}
+.hero-meta iconify-icon{color:var(--cyan);font-size:1.05rem}
+@media (max-width:900px){.hero-meta{justify-content:center}}

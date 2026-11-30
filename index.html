@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=21" />
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -33,20 +33,30 @@
         <span class="brand-name">Javier García<small>Full-Stack · Waiify AI</small></span>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
-        <a href="#waiify" data-i18n="nav.waiify">Waiify AI</a>
-        <a href="#lab" data-i18n="nav.lab">Código</a>
-        <a href="#experiencia" data-i18n="nav.exp">Experiencia</a>
-        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
-        <a href="#habilidades" data-i18n="nav.skills">Habilidades</a>
-        <a href="#formacion" data-i18n="nav.edu">Formación</a>
-        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+        <a href="#waiify" style="--i:0"><span class="nl-ic"><iconify-icon icon="lucide:sparkles"></iconify-icon></span><span class="nl-tx" data-i18n="nav.waiify">Waiify AI</span><iconify-icon class="nl-go" icon="lucide:arrow-up-right"></iconify-icon></a>
+        <a href="#lab" style="--i:1"><span class="nl-ic"><iconify-icon icon="lucide:terminal"></iconify-icon></span><span class="nl-tx" data-i18n="nav.lab">Código</span><iconify-icon class="nl-go" icon="lucide:arrow-up-right"></iconify-icon></a>
+        <a href="#experiencia" style="--i:2"><span class="nl-ic"><iconify-icon icon="lucide:briefcase"></iconify-icon></span><span class="nl-tx" data-i18n="nav.exp">Experiencia</span><iconify-icon class="nl-go" icon="lucide:arrow-up-right"></iconify-icon></a>
+        <a href="#proyectos" style="--i:3"><span class="nl-ic"><iconify-icon icon="lucide:folder-git-2"></iconify-icon></span><span class="nl-tx" data-i18n="nav.projects">Proyectos</span><iconify-icon class="nl-go" icon="lucide:arrow-up-right"></iconify-icon></a>
+        <a href="#habilidades" style="--i:4"><span class="nl-ic"><iconify-icon icon="lucide:layers"></iconify-icon></span><span class="nl-tx" data-i18n="nav.skills">Habilidades</span><iconify-icon class="nl-go" icon="lucide:arrow-up-right"></iconify-icon></a>
+        <a href="#formacion" style="--i:5"><span class="nl-ic"><iconify-icon icon="lucide:graduation-cap"></iconify-icon></span><span class="nl-tx" data-i18n="nav.edu">Formación</span><iconify-icon class="nl-go" icon="lucide:arrow-up-right"></iconify-icon></a>
+        <a href="#contacto" style="--i:6"><span class="nl-ic"><iconify-icon icon="lucide:send"></iconify-icon></span><span class="nl-tx" data-i18n="nav.contact">Contacto</span><iconify-icon class="nl-go" icon="lucide:arrow-up-right"></iconify-icon></a>
+        <div class="menu-foot">
+          <span class="menu-status"><i></i><span data-i18n="hero.eyebrow">Disponible para trabajar · tiempo completo</span></span>
+          <div class="menu-social">
+            <a href="https://www.linkedin.com/in/javieralexandergarcia" target="_blank" rel="noopener" aria-label="LinkedIn"><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+            <a href="https://github.com/AlexanderGarciaJAV" target="_blank" rel="noopener" aria-label="GitHub"><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+            <a href="https://wa.me/573155055971?text=Hola%20Javier%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20una%20oportunidad." target="_blank" rel="noopener" aria-label="WhatsApp"><iconify-icon icon="simple-icons:whatsapp"></iconify-icon></a>
+            <a href="mailto:javiergarcia200418@gmail.com?subject=Oportunidad%20laboral" aria-label="Gmail"><iconify-icon icon="simple-icons:gmail"></iconify-icon></a>
+          </div>
+          <a class="btn btn-primary menu-cv" href="Hoja_de_vida_Javier_Garcia.pdf" download><iconify-icon icon="lucide:download"></iconify-icon><span data-i18n="cta.cv">Descargar hoja de vida</span></a>
+        </div>
       </nav>
       <div class="nav-actions">
         <button class="lang" id="lang-toggle" aria-label="Cambiar idioma">EN</button>
         <a class="btn btn-sm btn-primary" href="Hoja_de_vida_Javier_Garcia.pdf" download>
           <iconify-icon icon="lucide:download"></iconify-icon><span data-i18n="cta.cv_short">CV</span>
         </a>
-        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -489,7 +499,7 @@
     <a class="fab-btn fab-top" href="#inicio" id="to-top" aria-label="Volver arriba"><iconify-icon icon="lucide:arrow-up"></iconify-icon><span data-i18n="fab.top">Subir</span></a>
   </div>
 
-  <script src="script.js?v=20"></script>
-  <script src="terminal.js?v=20"></script>
+  <script src="script.js?v=21"></script>
+  <script src="terminal.js?v=21"></script>
 </body>
 </html>

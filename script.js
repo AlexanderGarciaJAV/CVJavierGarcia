@@ -4,12 +4,15 @@
 
   // Menú móvil
   const burger = $('#burger'), links = $('#nav-links');
-  const closeMenu = () => { burger.classList.remove('open'); links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
-  burger.addEventListener('click', () => {
-    const open = !links.classList.contains('open');
+  const setMenu = open => {
     burger.classList.toggle('open', open); links.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
-  });
+  };
+  const closeMenu = () => setMenu(false);
+  burger.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
   $$('#nav-links a').forEach(a => a.addEventListener('click', closeMenu));
 
   // Nav al hacer scroll, barra de progreso y enlace activo

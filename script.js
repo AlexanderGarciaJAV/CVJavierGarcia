@@ -85,7 +85,7 @@
     'proj.t3': 'NoSQL storage', 'proj.p3': 'Data modeling, loading and querying at scale with MongoDB.',
     'proj.p4': 'C# desktop app to manage patients with stacks, queues and lists, co-payment calculation and reports.', 'proj.ds': 'Data structures',
     'proj.t5': 'More on GitHub', 'proj.p5': 'ForoHub and Literalura (Java, Spring Boot), Currency Converter, Encryptor and more.',
-    'sk.title': 'Skills & tools', 'sk.lang': 'Languages', 'sk.fw': 'Frameworks', 'sk.data': 'Data & BI', 'sk.sec': 'Cybersecurity & networks', 'sk.ops': 'DevOps & environment', 'sk.ai': 'AI, design & productivity',
+    'sk.title': 'Skills & tools', 'sk.core': 'Core stack', 'sk.more': "I've also worked with", 'core.react': 'Waiify AI dashboard', 'core.ts': 'Waiify AI front and back end', 'core.node': 'Waiify AI API with Prisma', 'core.pg': 'Semantic search with pgvector', 'core.java': 'ForoHub REST API', 'core.docker': 'Waiify AI environments', 'stat.saas': 'AI SaaS product in production', 'sk.lang': 'Languages', 'sk.fw': 'Frameworks', 'sk.data': 'Data & BI', 'sk.sec': 'Cybersecurity & networks', 'sk.ops': 'DevOps & environment', 'sk.ai': 'AI, design & productivity',
     'soft.1': 'Responsibility', 'soft.2': 'Creativity', 'soft.3': 'Self-learning', 'soft.4': 'Teamwork', 'soft.5': 'Leadership', 'soft.6': 'Communication', 'soft.7': 'Adaptability', 'soft.8': 'Problem solving',
     'edu.title': 'Education', 'edu.t0': 'Systems Engineering', 'edu.s0': 'Tenth semester · about to graduate',
     'edu.t1': 'Software Analysis and Development Technologist', 'edu.s1': 'In progress · final stage',

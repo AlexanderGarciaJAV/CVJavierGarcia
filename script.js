@@ -59,7 +59,7 @@
     'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface, and today I lead the development of AI agents serving companies across LATAM.',
     'chip.grad': '10th semester', 'live.status': 'AI startup · LATAM', 'fab.cv': 'Download resume', 'fab.top': 'Back to top', 'fab.wa': "Let's talk? Message me",
     'stat.years': 'years building software', 'stat.startup': 'AI startup co-founded', 'stat.tech': 'technologies and tools', 'stat.sem': 'Engineering semester',
-    'w.kicker': 'My startup · Co-founder', 'w.title1': 'Waiify AI:', 'w.title2': 'AI-powered digital employees',
+    'w.kicker': 'My startup · Co-founder', 'w.title1': 'Waiify AI', 'w.title2': 'AI-powered digital employees', 'w.sec1': 'Current featured', 'w.sec2': 'project', 'w.secsub': 'The startup I co-founded and work on today.',
     'w.lead': 'SaaS platform for Latin American companies: voice and WhatsApp agents that learn the business and serve customers on any channel, 24/7.',
     'w.f1t': 'Voice agents', 'w.f1': 'They call, answer and book appointments with a Latin accent.',
     'w.f2t': 'WhatsApp & omnichannel', 'w.f2': 'Official Meta Tech Provider.',

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
 </head>
 <body>
@@ -124,10 +124,17 @@
     <!-- WAIIFY -->
     <section class="section" id="waiify">
       <div class="container">
+        <header class="section-head reveal">
+          <span class="sec-icon"><iconify-icon icon="lucide:star"></iconify-icon></span>
+          <div>
+            <h2><span data-i18n="w.sec1">Proyecto destacado</span> <span class="grad" data-i18n="w.sec2">actual</span></h2>
+            <p class="sec-sub" data-i18n="w.secsub">La startup que cofundé y en la que trabajo hoy.</p>
+          </div>
+        </header>
         <div class="waiify-card reveal">
           <div class="waiify-copy">
             <p class="kicker"><img src="assets/waiify-logo.png" alt="" width="22" height="22" /><span data-i18n="w.kicker">Mi startup · Cofundador</span></p>
-            <h2><span data-i18n="w.title1">Waiify AI:</span> <span class="grad" data-i18n="w.title2">empleados digitales con IA</span></h2>
+            <h3 class="w-title"><span data-i18n="w.title1">Waiify AI</span><span class="w-sub" data-i18n="w.title2">Empleados digitales con IA</span></h3>
             <p class="lead" data-i18n="w.lead">Plataforma SaaS para empresas latinoamericanas: agentes de voz y WhatsApp que aprenden del negocio y atienden a sus clientes en cualquier canal, 24/7.</p>
             <ul class="features">
               <li><iconify-icon icon="lucide:phone-call"></iconify-icon><div><b data-i18n="w.f1t">Agentes de voz</b><span data-i18n="w.f1">Llaman, responden y agendan con acento latino.</span></div></li>
@@ -477,7 +484,7 @@
     <a class="fab-btn fab-top" href="#inicio" id="to-top" aria-label="Volver arriba"><iconify-icon icon="lucide:arrow-up"></iconify-icon><span data-i18n="fab.top">Subir</span></a>
   </div>
 
-  <script src="script.js?v=10"></script>
-  <script src="terminal.js?v=10"></script>
+  <script src="script.js?v=12"></script>
+  <script src="terminal.js?v=12"></script>
 </body>
 </html>

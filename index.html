@@ -10,10 +10,11 @@
   <meta property="og:description" content="Portafolio y hoja de vida de Javier García. Desarrollo full-stack, datos, ciberseguridad e IA." />
   <meta property="og:image" content="https://alexandergarciajav.github.io/CVJavierGarcia/assets/og-banner.jpg" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/monogram.svg" />
+  <link rel="alternate icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
 </head>
@@ -27,8 +28,8 @@
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <a href="#inicio" class="brand" aria-label="Inicio">
-        <span class="brand-mark">JG</span>
-        <span class="brand-name">Javier García</span>
+        <span class="brand-mark" aria-hidden="true"><em>J</em><em>G</em></span>
+        <span class="brand-name">Javier García<small>Full-Stack · Waiify AI</small></span>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
         <a href="#waiify" data-i18n="nav.waiify">Waiify AI</a>
@@ -51,48 +52,67 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="dot"></span><span data-i18n="hero.eyebrow">Disponible para nuevas oportunidades</span></p>
-          <h1 class="reveal">Javier <span class="grad">García</span></h1>
-          <p class="hero-role reveal">
-            <span data-i18n="hero.role">Desarrollador Full-Stack · Cofundador de</span>
-            <a href="https://waiify.com" target="_blank" rel="noopener" class="waiify-inline"><img src="assets/waiify-logo.png" alt="" width="22" height="22" />Waiify AI</a>
-          </p>
-          <p class="hero-sub reveal">
-            <span data-i18n="hero.sub">Ingeniero de Sistemas próximo a graduarse (UNAD). Construyo productos web completos, desde la base de datos hasta la interfaz, y hoy lidero el desarrollo de agentes de IA que atienden empresas en LATAM.</span>
-          </p>
-          <div class="typing reveal" aria-live="polite"><span class="mono">&gt;</span> <span id="typed"></span><span class="caret"></span></div>
-          <div class="hero-cta reveal">
-            <a class="btn btn-primary" href="Hoja_de_vida_Javier_Garcia.pdf" download><iconify-icon icon="lucide:file-down"></iconify-icon><span data-i18n="cta.cv">Descargar hoja de vida</span></a>
-            <a class="btn btn-ghost" href="#waiify"><iconify-icon icon="lucide:sparkles"></iconify-icon><span data-i18n="cta.waiify">Conoce Waiify AI</span></a>
+      <figure class="hero-photo">
+        <img src="assets/javier-hero.jpg" alt="Javier García" width="1100" height="1333" fetchpriority="high" />
+        <figcaption class="live-card">
+          <img src="assets/waiify-logo.png" alt="" width="34" height="34" />
+          <div>
+            <b>Waiify AI</b>
+            <span data-i18n="live.status">Agente de voz en llamada</span>
           </div>
-          <div class="socials reveal">
-            <a href="https://www.linkedin.com/in/javieralexandergarcia" target="_blank" rel="noopener" aria-label="LinkedIn"><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
-            <a href="https://github.com/AlexanderGarciaJAV" target="_blank" rel="noopener" aria-label="GitHub"><iconify-icon icon="simple-icons:github"></iconify-icon></a>
-            <a href="https://wa.me/573155055971" target="_blank" rel="noopener" aria-label="WhatsApp"><iconify-icon icon="simple-icons:whatsapp"></iconify-icon></a>
-            <a href="mailto:javiergarcia200418@gmail.com" aria-label="Correo"><iconify-icon icon="lucide:mail"></iconify-icon></a>
-          </div>
-        </div>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </figcaption>
+      </figure>
 
-        <div class="hero-visual reveal">
-          <div class="photo-ring">
-            <img src="assets/javier.jpg" alt="Javier García" width="720" height="900" />
-          </div>
-          <div class="float-chip chip-1"><iconify-icon icon="logos:react"></iconify-icon>React</div>
-          <div class="float-chip chip-2"><iconify-icon icon="logos:nodejs-icon"></iconify-icon>Node.js</div>
-          <div class="float-chip chip-3"><img src="assets/waiify-logo.png" alt="" width="20" height="20" />Waiify AI</div>
-          <div class="float-chip chip-4"><iconify-icon icon="lucide:graduation-cap" style="color:#c084fc"></iconify-icon><span data-i18n="chip.grad">10.º semestre</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="dot"></span><span data-i18n="hero.eyebrow">Disponible para nuevas oportunidades</span></p>
+        <h1 class="reveal"><span class="h1-a">Javier</span> <em class="h1-b">García</em></h1>
+        <p class="hero-role reveal">
+          <span data-i18n="hero.role">Desarrollador Full-Stack · Cofundador de</span>
+          <a href="https://waiify.com" target="_blank" rel="noopener" class="waiify-inline"><img src="assets/waiify-logo.png" alt="" width="22" height="22" />Waiify AI</a>
+        </p>
+        <p class="hero-sub reveal">
+          <span data-i18n="hero.sub">Ingeniero de Sistemas próximo a graduarse (UNAD). Construyo productos web completos, desde la base de datos hasta la interfaz, y hoy lidero el desarrollo de agentes de IA que atienden empresas en LATAM.</span>
+        </p>
+        <div class="typing reveal" aria-live="polite"><iconify-icon icon="lucide:terminal"></iconify-icon> <span id="typed"></span><span class="caret"></span></div>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="Hoja_de_vida_Javier_Garcia.pdf" download><iconify-icon icon="lucide:file-down"></iconify-icon><span data-i18n="cta.cv">Descargar hoja de vida</span></a>
+          <a class="btn btn-ghost" href="#waiify"><iconify-icon icon="lucide:audio-lines"></iconify-icon><span data-i18n="cta.waiify">Conoce Waiify AI</span></a>
         </div>
-      </div>
-
-      <div class="container stats reveal">
-        <div class="stat"><b data-count="5">0</b><span>+</span><p data-i18n="stat.years">años creando software</p></div>
-        <div class="stat"><b data-count="1">0</b><p data-i18n="stat.startup">startup de IA cofundada</p></div>
-        <div class="stat"><b data-count="40">0</b><span>+</span><p data-i18n="stat.tech">tecnologías y herramientas</p></div>
-        <div class="stat"><b data-count="10">0</b><span>.º</span><p data-i18n="stat.sem">semestre de Ingeniería</p></div>
+        <div class="socials reveal">
+          <a href="https://www.linkedin.com/in/javieralexandergarcia" target="_blank" rel="noopener" aria-label="LinkedIn" style="--c:#0A66C2"><iconify-icon icon="simple-icons:linkedin"></iconify-icon></a>
+          <a href="https://github.com/AlexanderGarciaJAV" target="_blank" rel="noopener" aria-label="GitHub" style="--c:#6e40c9"><iconify-icon icon="simple-icons:github"></iconify-icon></a>
+          <a href="https://wa.me/573155055971" target="_blank" rel="noopener" aria-label="WhatsApp" style="--c:#25D366"><iconify-icon icon="simple-icons:whatsapp"></iconify-icon></a>
+          <a href="mailto:javiergarcia200418@gmail.com" aria-label="Correo" style="--c:#EA4335"><iconify-icon icon="lucide:mail"></iconify-icon></a>
+          <a href="https://waiify.com" target="_blank" rel="noopener" aria-label="Waiify AI" style="--c:#3b5bfd"><img src="assets/waiify-logo.png" alt="" width="20" height="20" /></a>
+        </div>
+        <dl class="stats reveal">
+          <div><dt><b data-count="5">5</b>+</dt><dd data-i18n="stat.years">años creando software</dd></div>
+          <div><dt><b data-count="40">40</b>+</dt><dd data-i18n="stat.tech">tecnologías y herramientas</dd></div>
+          <div><dt><b data-count="10">10</b>.º</dt><dd data-i18n="stat.sem">semestre de Ingeniería</dd></div>
+        </dl>
       </div>
     </section>
+
+    <!-- CINTA DE TECNOLOGÍAS -->
+    <div class="belt" aria-label="Tecnologías">
+      <div class="belt-track">
+        <span><iconify-icon icon="logos:react"></iconify-icon>React</span>
+        <span><iconify-icon icon="logos:nodejs-icon"></iconify-icon>Node.js</span>
+        <span><iconify-icon icon="logos:typescript-icon"></iconify-icon>TypeScript</span>
+        <span><iconify-icon icon="logos:java"></iconify-icon>Java</span>
+        <span><iconify-icon icon="logos:spring-icon"></iconify-icon>Spring Boot</span>
+        <span><iconify-icon icon="logos:python"></iconify-icon>Python</span>
+        <span><iconify-icon icon="devicon:csharp"></iconify-icon>C#</span>
+        <span><iconify-icon icon="logos:postgresql"></iconify-icon>PostgreSQL</span>
+        <span><iconify-icon icon="logos:mongodb-icon"></iconify-icon>MongoDB</span>
+        <span><iconify-icon icon="logos:docker-icon"></iconify-icon>Docker</span>
+        <span><iconify-icon icon="logos:apache-spark"></iconify-icon>Spark</span>
+        <span><iconify-icon icon="logos:microsoft-power-bi"></iconify-icon>Power BI</span>
+        <span><iconify-icon icon="simple-icons:kalilinux" style="color:#367BF0"></iconify-icon>Kali Linux</span>
+        <span><iconify-icon icon="logos:figma"></iconify-icon>Figma</span>
+      </div>
+    </div>
 
     <!-- WAIIFY -->
     <section class="section" id="waiify">
@@ -128,7 +148,7 @@
     <section class="section" id="experiencia">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker-plain">01</p>
+          <span class="sec-icon"><iconify-icon icon="lucide:briefcase-business"></iconify-icon></span>
           <h2 data-i18n="exp.title">Experiencia</h2>
         </header>
         <ol class="timeline">
@@ -183,7 +203,7 @@
     <section class="section" id="proyectos">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker-plain">02</p>
+          <span class="sec-icon"><iconify-icon icon="lucide:rocket"></iconify-icon></span>
           <h2 data-i18n="proj.title">Proyectos destacados</h2>
         </header>
         <div class="projects">
@@ -231,7 +251,7 @@
     <section class="section" id="habilidades">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker-plain">03</p>
+          <span class="sec-icon"><iconify-icon icon="lucide:cpu"></iconify-icon></span>
           <h2 data-i18n="sk.title">Habilidades y herramientas</h2>
         </header>
         <div class="skills">
@@ -335,7 +355,7 @@
     <section class="section" id="formacion">
       <div class="container">
         <header class="section-head reveal">
-          <p class="kicker-plain">04</p>
+          <span class="sec-icon"><iconify-icon icon="lucide:graduation-cap"></iconify-icon></span>
           <h2 data-i18n="edu.title">Formación</h2>
         </header>
         <div class="edu">
@@ -385,9 +405,15 @@
   <footer class="footer">
     <div class="container">
       <p>© <span id="year">2026</span> Javier García · <span data-i18n="f.made">San Alberto, Cesar, Colombia</span></p>
-      <a href="#inicio" class="to-top" aria-label="Volver arriba"><iconify-icon icon="lucide:arrow-up"></iconify-icon></a>
     </div>
   </footer>
+
+  <!-- BOTONES FLOTANTES -->
+  <div class="fab" aria-label="Accesos rápidos">
+    <a class="fab-btn fab-cv" href="Hoja_de_vida_Javier_Garcia.pdf" download aria-label="Descargar hoja de vida"><iconify-icon icon="lucide:download"></iconify-icon><span data-i18n="fab.cv">Descargar CV</span></a>
+    <a class="fab-btn fab-wa" href="https://wa.me/573155055971" target="_blank" rel="noopener" aria-label="WhatsApp"><iconify-icon icon="simple-icons:whatsapp"></iconify-icon><span>WhatsApp</span></a>
+    <a class="fab-btn fab-top" href="#inicio" id="to-top" aria-label="Volver arriba"><iconify-icon icon="lucide:arrow-up"></iconify-icon><span data-i18n="fab.top">Subir</span></a>
+  </div>
 
   <script src="script.js"></script>
 </body>

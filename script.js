@@ -13,11 +13,15 @@
   $$('#nav-links a').forEach(a => a.addEventListener('click', closeMenu));
 
   // Nav al hacer scroll, barra de progreso y enlace activo
-  const nav = $('#nav'), bar = $('.progress');
+  const nav = $('#nav'), bar = $('.progress'), toTop = $('#to-top');
+  // Cinta de tecnologías continua: duplica el contenido
+  const track = $('.belt-track');
+  if (track) track.innerHTML += track.innerHTML.replace(/<span>/g, '<span aria-hidden="true">');
   const sections = $$('main section[id]');
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle('scrolled', y > 10);
+    toTop.classList.toggle('show', y > innerHeight * 0.6);
     const h = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
     let current = '';
@@ -41,6 +45,10 @@
     io.unobserve(e.target);
   }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  // La portada se muestra de inmediato, sin esperar al observador
+  requestAnimationFrame(() => $$('.hero .reveal').forEach((el, i) => {
+    el.style.transitionDelay = i * 90 + 'ms'; el.classList.add('visible'); $$('[data-count]', el).forEach(count);
+  }));
 
   // Idioma
   const EN = {
@@ -48,7 +56,7 @@
     'cta.cv_short': 'Resume', 'cta.cv': 'Download resume', 'cta.waiify': 'Discover Waiify AI',
     'hero.eyebrow': 'Open to new opportunities', 'hero.role': 'Full-Stack Developer · Co-founder of',
     'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface, and today I lead the development of AI agents serving companies across LATAM.',
-    'chip.grad': '10th semester',
+    'chip.grad': '10th semester', 'live.status': 'Voice agent on a call', 'fab.cv': 'Download resume', 'fab.top': 'Back to top',
     'stat.years': 'years building software', 'stat.startup': 'AI startup co-founded', 'stat.tech': 'technologies and tools', 'stat.sem': 'Engineering semester',
     'w.kicker': 'My startup · Co-founder', 'w.title1': 'Waiify AI:', 'w.title2': 'AI-powered digital employees',
     'w.lead': 'SaaS platform for Latin American companies: voice and WhatsApp agents that learn the business and serve customers on any channel, 24/7.',

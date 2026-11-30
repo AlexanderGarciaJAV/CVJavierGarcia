@@ -54,12 +54,12 @@
   const EN = {
     'nav.waiify': 'Waiify AI', 'nav.lab': 'Code', 'skip': 'Skip to content',
     'lab.t1': 'My stack,', 'lab.t2': 'in code', 'lab.sub': 'Pick a technology and see a real snippet of how I work. You can type commands below: try help.', 'nav.exp': 'Experience', 'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.edu': 'Education', 'nav.contact': 'Contact',
-    'cta.cv_short': 'Resume', 'cta.cv': 'Download resume', 'cta.waiify': 'Discover Waiify AI',
-    'hero.eyebrow': 'Open to new opportunities', 'hero.role': 'Full-Stack Developer · Co-founder of',
-    'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface, and today I lead the development of AI agents serving companies across LATAM.',
+    'cta.cv_short': 'Resume', 'cta.cv': 'Download resume', 'cta.waiify': 'Let\'s talk',
+    'hero.eyebrow': 'Available for hire · full-time', 'hero.role': 'Full-Stack Developer · Co-founder of',
+    'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface. As co-founder of Waiify AI I shipped AI agents to production for LATAM companies, and now I\'m looking to join a team where I can contribute from day one.',
     'chip.grad': '10th semester', 'live.status': 'AI startup · LATAM', 'fab.cv': 'Download resume', 'fab.top': 'Back to top', 'fab.wa': "Let's talk? Message me",
     'stat.years': 'years building software', 'stat.startup': 'AI startup co-founded', 'stat.tech': 'technologies and tools', 'stat.sem': 'Engineering semester',
-    'w.kicker': 'My startup · Co-founder', 'w.title1': 'Waiify AI', 'w.title2': 'AI-powered digital employees', 'w.sec1': 'Current featured', 'w.sec2': 'project', 'w.secsub': 'The AI startup I co-founded: a real product, built end to end and live in production.',
+    'w.kicker': 'Project I built · Co-founder', 'w.title1': 'Waiify AI', 'w.title2': 'AI-powered digital employees', 'w.sec1': 'Current featured', 'w.sec2': 'project', 'w.secsub': 'The AI startup I co-founded: a real product, built end to end and live in production.',
     'w.lead': 'SaaS platform for Latin American companies: voice and WhatsApp agents that learn the business and serve customers on any channel, 24/7.',
     'w.f1t': 'Voice agents', 'w.f1': 'They call, answer and book appointments with a Latin accent.',
     'w.f2t': 'WhatsApp & omnichannel', 'w.f2': 'Official Meta Tech Provider.',
@@ -91,14 +91,14 @@
     'edu.t1': 'Software Analysis and Development Technologist', 'edu.s1': 'In progress · final stage',
     'edu.p2': 'Frontend and Backend development', 'edu.p3': 'Networking, IT fundamentals and cybersecurity', 'edu.p4': 'Programming fundamentals and technical English', 'edu.p5': 'Web development, databases and emerging technologies',
     'edu.langs': 'Spanish native · English intermediate',
-    'c.title': "Let's build something together", 'c.sub': "I'm open to full-stack developer roles, AI projects and collaborations.",
+    'c.title': 'Looking for a full-stack developer?', 'c.sub': 'I\'m available to join your team in a full-time role: web development, backend, data or AI projects.',
     'f.made': 'San Alberto, Cesar, Colombia', 'f.tag': 'I build complete web products and AI agents for LATAM companies.'
   };
   const ES = {};
   $$('[data-i18n]').forEach(el => { ES[el.dataset.i18n] = el.textContent; });
   const PHRASES = {
-    es: ['cofundador de Waiify AI', 'desarrollador full-stack', 'React · Node.js · Java · Python', 'datos, ciberseguridad e IA', 'casi Ingeniero de Sistemas'],
-    en: ['co-founder of Waiify AI', 'full-stack developer', 'React · Node.js · Java · Python', 'data, cybersecurity & AI', 'almost a Systems Engineer']
+    es: ['desarrollador full-stack', 'disponible para tu equipo', 'cofundador de Waiify AI', 'React · Node.js · Java · Python', 'datos, ciberseguridad e IA', 'casi Ingeniero de Sistemas'],
+    en: ['full-stack developer', 'available for your team', 'co-founder of Waiify AI', 'React · Node.js · Java · Python', 'data, cybersecurity & AI', 'almost a Systems Engineer']
   };
   let lang = 'es';
   try { lang = localStorage.getItem('lang') || 'es'; } catch (e) {}

@@ -147,7 +147,7 @@
         "  ]",
         "}"],
       run: '▶ Ejecutar workflow', result: ['Webhook → 1 item', 'IF → true', 'HTTP Request → 200 OK', '✓ lead guardado y saludo enviado por WhatsApp'] },
-    { id: 'data', label: 'Datos y BI', icon: 'logos:microsoft-power-bi', file: 'ventas_por_region.py', tag: 'pandas · Power BI', lang: 'py',
+    { id: 'data', label: 'Datos y BI', labelEN: 'Data & BI', icon: 'logos:microsoft-power-bi', file: 'ventas_por_region.py', tag: 'pandas · Power BI', lang: 'py',
       code: [
         "import pandas as pd",
         "",
@@ -174,7 +174,7 @@
         "    image: redis:7-alpine",
         "# Todo el entorno de Waiify con un solo comando"],
       run: '$ docker compose up -d', result: ['✔ Container waiify-redis-1  Started', '✔ Container waiify-db-1     Started', '✔ Container waiify-api-1    Started'] },
-    { id: 'kali', label: 'Ciberseguridad', icon: 'simple-icons:kalilinux', color: '#367BF0', file: 'auditoria.sh', tag: 'Kali Linux · laboratorio propio', lang: 'sh',
+    { id: 'kali', label: 'Ciberseguridad', labelEN: 'Cybersecurity', icon: 'simple-icons:kalilinux', color: '#367BF0', file: 'auditoria.sh', tag: 'Kali Linux · laboratorio propio', lang: 'sh',
       code: [
         "#!/bin/bash",
         "# Auditoría en mi laboratorio virtual (entorno autorizado)",
@@ -204,7 +204,7 @@
   SNIPS.forEach((s, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.role = 'tab'; b.dataset.id = s.id;
-    b.innerHTML = `<iconify-icon icon="${s.icon}"${s.color ? ` style="color:${s.color}"` : ''}></iconify-icon><span>${s.label}</span>`;
+    b.innerHTML = `<iconify-icon icon="${s.icon}"${s.color ? ` style="color:${s.color}"` : ''}></iconify-icon><span class="tab-label">${s.label}</span>`;
     b.addEventListener('click', () => show(i, true));
     tabsEl.appendChild(b);
   });
@@ -286,6 +286,11 @@
     if (e.key === 'ArrowDown') { hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ''; }
   });
   $('#term').addEventListener('click', e => { if (e.target.tagName !== 'A') input.focus({ preventScroll: true }); });
+
+  // Traduce las pestañas cuando cambia el idioma de la página
+  const relabel = () => [...tabsEl.children].forEach((b, i) => { b.querySelector('.tab-label').textContent = isEN() && SNIPS[i].labelEN ? SNIPS[i].labelEN : SNIPS[i].label; });
+  new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  relabel();
 
   // Empieza cuando la sección entra en pantalla
   const lab = $('#lab');

@@ -106,6 +106,13 @@
     lang = l; document.documentElement.lang = l;
     $$('[data-i18n]').forEach(el => { const v = (l === 'en' ? EN : ES)[el.dataset.i18n]; if (v) el.textContent = v; });
     $('#lang-toggle').textContent = l === 'en' ? 'ES' : 'EN';
+    // Etiquetas para lectores de pantalla
+    const ARIA = [['.brand', 'Inicio', 'Home'], ['#lang-toggle', 'Cambiar idioma', 'Change language'], ['#burger', 'Abrir menú', 'Open menu'],
+      ['a[href^="mailto:"][aria-label]', 'Correo', 'Email'], ['#term-in', 'Escribe un comando', 'Type a command'],
+      ['.foot-links', 'Pie de página', 'Footer'], ['.fab', 'Accesos rápidos', 'Quick actions'], ['.fab-cv', 'Descargar hoja de vida', 'Download resume'],
+      ['.fab-wa', 'Escribir por WhatsApp', 'Message on WhatsApp'], ['#to-top', 'Volver arriba', 'Back to top']];
+    ARIA.forEach(([sel, es, en]) => $$(sel).forEach(el => el.setAttribute('aria-label', l === 'en' ? en : es)));
+    const robot = $('.waiify-visual img'); if (robot) robot.alt = l === 'en' ? 'Waii, the Waiify AI assistant' : 'Waii, el asistente de Waiify AI';
     // Mensaje de WhatsApp listo para enviar, en el idioma de la página
     const waMsg = l === 'en' ? "Hi Javier, I saw your portfolio and I'd like to talk to you about an opportunity." : 'Hola Javier, vi tu portafolio y me gustaría hablar contigo sobre una oportunidad.';
     $$('a[href^="https://wa.me/"]').forEach(a => { a.href = 'https://wa.me/573155055971?text=' + encodeURIComponent(waMsg); });

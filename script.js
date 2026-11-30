@@ -57,7 +57,7 @@
     'cta.cv_short': 'Resume', 'cta.cv': 'Download resume', 'cta.waiify': 'Discover Waiify AI',
     'hero.eyebrow': 'Open to new opportunities', 'hero.role': 'Full-Stack Developer · Co-founder of',
     'hero.sub': 'Systems Engineering student about to graduate (UNAD). I build complete web products, from the database to the interface, and today I lead the development of AI agents serving companies across LATAM.',
-    'chip.grad': '10th semester', 'live.status': 'Voice agent on a call', 'fab.cv': 'Download resume', 'fab.top': 'Back to top',
+    'chip.grad': '10th semester', 'live.status': 'Voice agent on a call', 'fab.cv': 'Download resume', 'fab.top': 'Back to top', 'fab.wa': "Let's talk? Message me",
     'stat.years': 'years building software', 'stat.startup': 'AI startup co-founded', 'stat.tech': 'technologies and tools', 'stat.sem': 'Engineering semester',
     'w.kicker': 'My startup · Co-founder', 'w.title1': 'Waiify AI:', 'w.title2': 'AI-powered digital employees',
     'w.lead': 'SaaS platform for Latin American companies: voice and WhatsApp agents that learn the business and serve customers on any channel, 24/7.',
@@ -106,6 +106,9 @@
     lang = l; document.documentElement.lang = l;
     $$('[data-i18n]').forEach(el => { const v = (l === 'en' ? EN : ES)[el.dataset.i18n]; if (v) el.textContent = v; });
     $('#lang-toggle').textContent = l === 'en' ? 'ES' : 'EN';
+    // Mensaje de WhatsApp listo para enviar, en el idioma de la página
+    const waMsg = l === 'en' ? "Hi Javier, I saw your portfolio and I'd like to talk to you about an opportunity." : 'Hola Javier, vi tu portafolio y me gustaría hablar contigo sobre una oportunidad.';
+    $$('a[href^="https://wa.me/"]').forEach(a => { a.href = 'https://wa.me/573155055971?text=' + encodeURIComponent(waMsg); });
     try { localStorage.setItem('lang', l); } catch (e) {}
     pi = 0; ci = 0; deleting = false;
   };
@@ -127,4 +130,8 @@
   tick();
 
   $('#year').textContent = new Date().getFullYear();
+
+  // Etiqueta de WhatsApp visible unos segundos al entrar
+  const wa = $('.fab-wa');
+  if (wa) { setTimeout(() => wa.classList.add('hint'), 1800); setTimeout(() => wa.classList.remove('hint'), 7500); }
 })();

@@ -135,7 +135,7 @@
         "  COMMIT TRANSACTION;",
         "END"],
       run: '1> EXEC dbo.sp_RegistrarPago 1024, 150000;', result: ['(1 row affected)', '(1 row affected)', '✓ pago registrado en una sola transacción'] },
-    { id: 'n8n', label: 'n8n', icon: 'logos:n8n', file: 'lead-a-whatsapp.json', tag: 'Automatización', lang: 'js',
+    { id: 'n8n', label: 'n8n', icon: 'simple-icons:n8n', color: '#EA4B71', file: 'lead-a-whatsapp.json', tag: 'Automatización', lang: 'js',
       code: [
         "{",
         "  \"name\": \"Lead nuevo → WhatsApp + CRM\",",

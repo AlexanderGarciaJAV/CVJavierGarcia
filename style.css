@@ -356,3 +356,8 @@ button{cursor:pointer}
   .footer .brand-name{display:flex}.footer .brand-name small{display:block}
   .hero h1{font-size:clamp(2.8rem,14vw,3.6rem)}
 }
+.fab-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.fab-wa span{background:#fff;color:#075E54;border-color:transparent;font-weight:700}
+.fab-wa.hint span{opacity:1;transform:none}
+.fab-wa iconify-icon{font-size:1.55rem}

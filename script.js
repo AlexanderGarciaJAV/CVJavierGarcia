@@ -13,7 +13,19 @@
   burger.addEventListener('click', () => setMenu(!links.classList.contains('open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
   matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
-  $$('#nav-links a').forEach(a => a.addEventListener('click', closeMenu));
+  // Al elegir una sección: cerrar el menú y luego desplazarse (el bloqueo de scroll del menú cancelaba el salto)
+  $$('#nav-links a').forEach(a => a.addEventListener('click', e => {
+    const href = a.getAttribute('href') || '';
+    const target = href.startsWith('#') && document.querySelector(href);
+    if (!target) { closeMenu(); return; }
+    e.preventDefault();
+    closeMenu();
+    setTimeout(() => {
+      const y = target.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      history.replaceState(null, '', href);
+    }, 30);
+  }));
 
   // Nav al hacer scroll, barra de progreso y enlace activo
   const nav = $('#nav'), bar = $('.progress'), toTop = $('#to-top');

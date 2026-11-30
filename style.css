@@ -438,4 +438,13 @@ button{cursor:pointer}
   body.menu-open .fab{opacity:0;pointer-events:none}
   body.menu-open .nav{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
-@media (max-width:900px) and (max-height:640px){.nl-ic{width:36px;height:36px}.nav-links>a{padding:10px 4px}}
+/* el menú cabe en la pantalla sin hacer scroll: tamaños según la altura visible */
+@media (max-width:900px){
+  .nav-links{padding-top:76px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .nav-links>a{gap:14px;padding:clamp(6px,1.3dvh,13px) 4px}
+  .nl-ic{width:clamp(32px,5dvh,42px);height:clamp(32px,5dvh,42px);font-size:clamp(1rem,2.4dvh,1.15rem)}
+  .nl-tx{font-size:clamp(1.1rem,min(5.6vw,3.3dvh),1.7rem)}
+  .menu-foot{gap:12px;padding-top:clamp(12px,2.5dvh,26px)}
+  .menu-social a{width:clamp(38px,5.5dvh,46px);height:clamp(38px,5.5dvh,46px)}
+  .nav-links a.menu-cv{display:none}
+}

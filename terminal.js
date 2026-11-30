@@ -10,7 +10,7 @@
     js: 'import|from|export|const|let|return|await|async|if|else|new|try|catch|throw',
     java: 'public|private|class|return|new|final|void|import|package|extends|implements',
     py: 'from|import|def|return|as|with|for|in|if|else|True|False|None',
-    sql: 'SELECT|FROM|WHERE|ORDER|BY|LIMIT|AS|AND|CREATE|INDEX|ON|USING|JOIN|GROUP',
+    sql: 'SELECT|FROM|WHERE|ORDER|BY|LIMIT|AS|AND|CREATE|INDEX|ON|USING|JOIN|GROUP|PROCEDURE|BEGIN|END|INSERT|INTO|VALUES|UPDATE|SET|TRANSACTION|COMMIT|INTERVAL|DAY|DESC|INT|DECIMAL',
     yaml: 'true|false',
     sh: 'sudo|nmap|grep|echo|cat|for|do|done',
     cs: 'public|private|class|return|new|void|var|if|else|while|using|static|int|decimal|string'
@@ -110,6 +110,43 @@
         "",
         "CREATE INDEX ON documentos USING hnsw (embedding vector_cosine_ops);"],
       run: '$ psql -f busqueda.sql', result: [' titulo                | similitud', ' Horarios de atención  | 0.93', ' Medios de pago        | 0.88', '(5 rows) · 4.2 ms'] },
+    { id: 'mysql', label: 'MySQL', icon: 'logos:mysql-icon', file: 'reportes.sql', tag: 'Microbasureros Urbanos', lang: 'sql',
+      code: [
+        "-- Puntos críticos de microbasureros por barrio",
+        "SELECT b.nombre AS barrio, COUNT(r.id) AS reportes,",
+        "       SUM(r.estado = 'resuelto') AS resueltos",
+        "FROM reportes r",
+        "JOIN barrios b ON b.id = r.barrio_id",
+        "WHERE r.fecha >= CURDATE() - INTERVAL 30 DAY",
+        "GROUP BY b.nombre",
+        "ORDER BY reportes DESC",
+        "LIMIT 5;"],
+      run: 'mysql> source reportes.sql', result: ['| barrio     | reportes | resueltos |', '| Centro     |       42 |        35 |', '| El Prado   |       27 |        19 |', '5 rows in set (0.01 sec)'] },
+    { id: 'sqlserver', label: 'SQL Server', icon: 'devicon:microsoftsqlserver', file: 'sp_RegistrarPago.sql', tag: 'T-SQL', lang: 'sql',
+      code: [
+        "CREATE PROCEDURE dbo.sp_RegistrarPago",
+        "  @ClienteId INT, @Valor DECIMAL(12,2)",
+        "AS",
+        "BEGIN",
+        "  SET NOCOUNT ON;",
+        "  BEGIN TRANSACTION;",
+        "    INSERT INTO Pagos (ClienteId, Valor, Fecha) VALUES (@ClienteId, @Valor, GETDATE());",
+        "    UPDATE Clientes SET Saldo = Saldo - @Valor WHERE Id = @ClienteId;",
+        "  COMMIT TRANSACTION;",
+        "END"],
+      run: '1> EXEC dbo.sp_RegistrarPago 1024, 150000;', result: ['(1 row affected)', '(1 row affected)', '✓ pago registrado en una sola transacción'] },
+    { id: 'n8n', label: 'n8n', icon: 'logos:n8n', file: 'lead-a-whatsapp.json', tag: 'Automatización', lang: 'js',
+      code: [
+        "{",
+        "  \"name\": \"Lead nuevo → WhatsApp + CRM\",",
+        "  \"nodes\": [",
+        "    { \"type\": \"n8n-nodes-base.webhook\", \"name\": \"Formulario web\" },",
+        "    { \"type\": \"n8n-nodes-base.if\", \"name\": \"¿Tiene teléfono?\" },",
+        "    { \"type\": \"n8n-nodes-base.httpRequest\", \"name\": \"Waiify: enviar WhatsApp\" },",
+        "    { \"type\": \"n8n-nodes-base.googleSheets\", \"name\": \"Guardar en CRM\" }",
+        "  ]",
+        "}"],
+      run: '▶ Ejecutar workflow', result: ['Webhook → 1 item', 'IF → true', 'HTTP Request → 200 OK', '✓ lead guardado y saludo enviado por WhatsApp'] },
     { id: 'data', label: 'Datos y BI', icon: 'logos:microsoft-power-bi', file: 'ventas_por_region.py', tag: 'pandas · Power BI', lang: 'py',
       code: [
         "import pandas as pd",
@@ -232,11 +269,11 @@
     const [cmd, arg = ''] = raw.toLowerCase().split(/\s+/), t = T();
     if (cmd === 'help') print(t.help);
     else if (cmd === 'whoami') print(t.who);
-    else if (cmd === 'skills') print(SNIPS.map(s => s.label).join(' · ') + ' · Spring Boot · Angular · MongoDB · Power BI · Figma', 'ok');
+    else if (cmd === 'skills') print(SNIPS.map(s => s.label).join(' · ') + ' · Spring Boot · Angular · MongoDB · Oracle · Redis · Figma', 'ok');
     else if (cmd === 'waiify') { print('↗ waiify.com', 'ok'); window.open('https://waiify.com', '_blank', 'noopener'); }
     else if (cmd === 'run') {
       const i = SNIPS.findIndex(s => s.id === arg || s.label.toLowerCase().startsWith(arg));
-      if (arg && i >= 0) show(i, true); else print(isEN() ? 'usage: run react | node | java | python | sql | data | docker | kali | cs' : 'uso: run react | node | java | python | sql | data | docker | kali | cs', 'dim');
+      if (arg && i >= 0) show(i, true); else print(isEN() ? 'usage: run react | node | java | python | sql | mysql | sqlserver | n8n | data | docker | kali | cs' : 'uso: run react | node | java | python | sql | mysql | sqlserver | n8n | data | docker | kali | cs', 'dim');
     }
     else if (cmd === 'cv') { print(t.cv, 'ok'); download(); }
     else if (cmd === 'contacto' || cmd === 'contact') { print(t.contact, 'ok'); setTimeout(() => $('#contacto').scrollIntoView({ behavior: 'smooth' }), 500); }

@@ -88,11 +88,11 @@
     'sk.title': 'Skills & tools', 'sk.lang': 'Languages', 'sk.fw': 'Frameworks', 'sk.data': 'Data & BI', 'sk.sec': 'Cybersecurity & networks', 'sk.ops': 'DevOps & environment', 'sk.ai': 'AI, design & productivity',
     'soft.1': 'Responsibility', 'soft.2': 'Creativity', 'soft.3': 'Self-learning', 'soft.4': 'Teamwork', 'soft.5': 'Leadership', 'soft.6': 'Communication', 'soft.7': 'Adaptability', 'soft.8': 'Problem solving',
     'edu.title': 'Education', 'edu.t0': 'Systems Engineering', 'edu.s0': 'Tenth semester · about to graduate',
-    'edu.t1': 'Software Analysis and Development Technologist',
+    'edu.t1': 'Software Analysis and Development Technologist', 'edu.s1': 'In progress · final stage',
     'edu.p2': 'Frontend and Backend development', 'edu.p3': 'Networking, IT fundamentals and cybersecurity', 'edu.p4': 'Programming fundamentals and technical English', 'edu.p5': 'Web development, databases and emerging technologies',
     'edu.langs': 'Spanish native · English intermediate',
     'c.title': "Let's build something together", 'c.sub': "I'm open to full-stack developer roles, AI projects and collaborations.",
-    'f.made': 'San Alberto, Cesar, Colombia'
+    'f.made': 'San Alberto, Cesar, Colombia', 'f.tag': 'I build complete web products and AI agents for LATAM companies.'
   };
   const ES = {};
   $$('[data-i18n]').forEach(el => { ES[el.dataset.i18n] = el.textContent; });
